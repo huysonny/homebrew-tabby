@@ -4,16 +4,24 @@ cask "tabby" do
 
   url "https://github.com/huysonny/Tabby/releases/download/v#{version}/Tabby-#{version}.zip"
   name "Tabby"
-  desc "Window switcher with previews, clipboard history, smooth scroll and a notch with Claude Code"
+  desc "Window switcher, clipboard history, smooth scroll and notch with Claude Code"
   homepage "https://github.com/huysonny/Tabby"
 
-  depends_on macos: ">= :sonoma"
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  depends_on macos: :sonoma
 
   app "Tabby.app"
 
-  # App chưa được Apple notarize: bỏ nhãn quarantine để macOS không chặn khi mở
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Tabby.app"]
+  # Not notarized: without this Gatekeeper refuses to open it.
+  postflight_steps do
+    if_path_exists "{{appdir}}/Tabby.app" do
+      run "/usr/bin/xattr",
+          args: ["-dr", "com.apple.quarantine", "{{appdir}}/Tabby.app"]
+    end
   end
 
   uninstall quit: "com.thanhhuy.ghosttab"
