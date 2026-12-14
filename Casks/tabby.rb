@@ -1,6 +1,6 @@
 cask "tabby" do
-  version "0.3.0"
-  sha256 "900a6699d1794545d6bcb49dc689f7cc3f585eb37b6d4d2c1f18630afb87b243"
+  version "0.3.1"
+  sha256 "fb27cc733fe410de072f7389af8847feda4effc3144e90f45aae3b109583f7c3"
 
   url "https://github.com/huysonny/Tabby/releases/download/v#{version}/Tabby-#{version}.zip"
   name "Tabby"
